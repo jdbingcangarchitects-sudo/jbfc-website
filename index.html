@@ -441,9 +441,9 @@ if(data.email)data._replyto=data.email;
 btn.disabled=true;btn.textContent='Sending…';
 try{const r=await fetch('https://formsubmit.co/ajax/jbfcconstructioncorporation@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
 const j=await r.json().catch(()=>({}));
-if(!r.ok||String(j.success)==='false')throw 0;
+if(!r.ok||String(j.success)==='false'){window._fsMsg=j.message||('HTTP '+r.status);throw 0}
 form.reset();msg.className='msg ok';msg.textContent='Thank you. We received your inquiry and will get back to you within one to two working days.'}
-catch(_){msg.className='msg err';msg.innerHTML='We could not send your inquiry just now. Please call 0960 675 0250 or email <a href="mailto:jbfcconstructioncorporation@gmail.com">jbfcconstructioncorporation@gmail.com</a>.'}
+catch(_){console.warn('Inquiry form:',window._fsMsg);msg.dataset.reason=window._fsMsg||'network';msg.className='msg err';msg.innerHTML='We could not send your inquiry just now. Please call 0960 675 0250 or email <a href="mailto:jbfcconstructioncorporation@gmail.com">jbfcconstructioncorporation@gmail.com</a>.'}
 btn.disabled=false;btn.textContent='Send inquiry'});
 </script>
 </body>
